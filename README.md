@@ -1,5 +1,7 @@
 # mini_torch
 
+[![tests](https://github.com/JahnaviRavipudi/mini-torch/actions/workflows/tests.yml/badge.svg)](https://github.com/JahnaviRavipudi/mini-torch/actions/workflows/tests.yml)
+
 A minimal PyTorch-style deep learning library built from scratch using only NumPy. Implements dynamic computation graphs, reverse-mode automatic differentiation, neural network layers, and an SGD optimizer. Trains a 3-layer MLP on MNIST and hits 95%+ test accuracy.
 
 Built as part of graduate coursework in machine learning at UIUC.
@@ -94,6 +96,15 @@ python mnist_classification.py
 ```
 
 Python 3.10+.
+
+## Tests
+
+```bash
+pip install numpy pytest
+pytest -q
+```
+
+Every differentiable op is checked against numerical gradients (central finite differences), including broadcasting cases. Other tests cover gradient accumulation, the `nn` module, the `DataLoader`, and a small MLP that has to learn a separable problem. They run automatically on every push and pull request.
 
 ## Key design decisions
 
